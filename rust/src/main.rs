@@ -7,6 +7,7 @@ mod actions;
 mod app;
 mod auth;
 mod backup;
+mod bluetooth;
 mod exec;
 mod files;
 mod hardware;

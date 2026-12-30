@@ -10,6 +10,7 @@ import {
   Activity,
   ArrowRight,
   BatteryCharging,
+  Bluetooth as BluetoothIcon,
   EthernetPort,
   FileCode2,
   Gauge,
@@ -55,6 +56,7 @@ import {
 import Overview from "./pages/Overview";
 import Cellular from "./pages/Cellular";
 import WifiPage from "./pages/Wifi";
+import Bluetooth from "./pages/Bluetooth";
 import Network from "./pages/Network";
 import Wireguard from "./pages/Wireguard";
 import Openconnect from "./pages/Openconnect";
@@ -90,6 +92,12 @@ const navigation = [
     items: [
       { id: "cellular", label: "Cellular & SIM", icon: Radio, hue: "green" },
       { id: "wifi", label: "Wi-Fi", icon: Wifi, hue: "teal" },
+      {
+        id: "bluetooth",
+        label: "Bluetooth",
+        icon: BluetoothIcon,
+        hue: "blue",
+      },
       { id: "network", label: "Network", icon: EthernetPort, hue: "blue" },
       { id: "speedtest", label: "Speed test", icon: Gauge, hue: "amber" },
       { id: "wireguard", label: "WireGuard", icon: Globe2, hue: "red" },
@@ -131,6 +139,7 @@ const pages: Record<string, ComponentType> = {
   hardware: BatteryDisplay,
   cellular: Cellular,
   wifi: WifiPage,
+  bluetooth: Bluetooth,
   network: Network,
   speedtest: Speedtest,
   wireguard: Wireguard,

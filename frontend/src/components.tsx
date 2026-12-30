@@ -93,7 +93,7 @@ export function ActionProvider({
     scope = "overview",
     onDone?: () => void,
   ) {
-    if (["diagnostic", "wifi.scan"].includes(action)) {
+    if (["diagnostic", "wifi.scan", "bluetooth.scan"].includes(action)) {
       try {
         await perform(action, params, scope, onDone);
       } catch (error) {

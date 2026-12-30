@@ -12,7 +12,7 @@ This is my build of the console, tuned for my UZ801. The backend is written in R
 |---|---|
 | Overview | Live link path (clients, stick, uplink, tunnel), CPU, memory, storage, temperature and a throughput chart |
 | Cellular and SIM | Signal graded from RSRP, RSRQ and SNR; APN and bearer details; SIM PIN and lock state; SMS inbox with reply and send; network mode; band selection; operator scan; USSD; AT commands; radio power; outgoing TTL |
-| Connectivity | Wi-Fi hotspot (WPA2, WPA/WPA2 or open), NetworkManager profiles in plain language, interfaces, routes, DHCP leases, DNS, speed test |
+| Connectivity | Wi-Fi hotspot (WPA2, WPA/WPA2 or open), NetworkManager profiles in plain language, interfaces, routes, DHCP leases, DNS, speed test, Bluetooth pairing and connections |
 | VPN and proxy | OpenConnect (AnyConnect and ocserv) with custom SNI, certificate pins and per profile routing; v2rayA core with share links, subscriptions and TPROXY for LAN clients; WireGuard |
 | Device | Firewall rules, services, logs, files, packages, users, a web terminal, backups and system settings |
 
@@ -34,7 +34,7 @@ All screenshots use made up data.
 * An MSM8916 stick running OpenStick Debian (tested on a UZ801 with Debian 13 and kernel 6.6).
 * NetworkManager and ModemManager, as shipped by OpenStick.
 * An SSH server that accepts password logins from 127.0.0.1. The console signs you in by checking your Debian user name and password against SSH on localhost, so password logins can stay disabled for the network.
-* Optional, per page: `openconnect` and `vpnc-scripts`, `v2raya_core` plus the TPROXY modules in [`tproxy/`](tproxy/), `wireguard-tools`, `libqmi-utils` and `iw`.
+* Optional, per page: `openconnect` and `vpnc-scripts`, `v2raya_core` plus the TPROXY modules in [`tproxy/`](tproxy/), `wireguard-tools`, `libqmi-utils`, `iw` and `bluez`.
 
 ## Install
 

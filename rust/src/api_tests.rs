@@ -328,6 +328,6 @@ async fn headers_cache_rules_and_routing() {
 
 #[test]
 fn route_table_lists_every_go_handler() {
-    // Go registers 38 HandleFunc patterns (including "GET /").
-    assert_eq!(crate::routes::ROUTES.len(), 38);
+    // Go registers 38 HandleFunc patterns (including "GET /"); /api/bluetooth is new here.
+    assert_eq!(crate::routes::ROUTES.len(), 39);
 }

@@ -95,6 +95,8 @@ async fn plan(app: &Arc<App>, rq: &Rq, request: &ActionRequest) -> Plan {
         crate::users::user_action(app, request, &actor)
     } else if a.starts_with("hardware.") {
         crate::hardware::hardware_action(request)
+    } else if a.starts_with("bluetooth.") {
+        crate::bluetooth::bluetooth_action(request)
     } else if a == "speedtest.run" {
         let app = app.clone();
         Ok(vec![Step::func("Device internet speed test", move |ctx| async move { crate::speedtest::run_speedtest(&app, ctx).await })])
@@ -116,7 +118,7 @@ pub async fn action(app: &Arc<App>, mut rq: Rq) -> Resp {
         }
     }
     // Read-only diagnostics still use POST so they cannot be triggered cross-site.
-    let read_only = request.action == "diagnostic" || request.action == "wifi.scan";
+    let read_only = ["diagnostic", "wifi.scan", "bluetooth.scan"].contains(&request.action.as_str());
     if !read_only && !request.confirm {
         return fail(400, "Explicit confirmation is required for this change");
     }

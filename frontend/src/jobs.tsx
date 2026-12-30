@@ -154,6 +154,9 @@ const titles: Record<string, string> = {
   "wifi.connect": "Wi-Fi connection",
   "wifi.hotspot": "Access point",
   "wifi.radio": "Wi-Fi radio",
+  "bluetooth.scan": "Bluetooth scan",
+  "bluetooth.pair": "Bluetooth pairing",
+  "bluetooth.connect": "Bluetooth connection",
   "speedtest.run": "Speed test",
   "package.update": "APT index refresh",
   "package.upgrade": "System upgrade",
@@ -197,7 +200,7 @@ export function PageOperations() {
   const relevant = jobs.filter(
     (job) =>
       (scopes[job.id] || defaultScope(job.label)) === scope &&
-      !["wifi.scan", "speedtest.run"].includes(job.label) &&
+      !["wifi.scan", "bluetooth.scan", "speedtest.run"].includes(job.label) &&
       !dismissed.includes(job.id),
   );
   const visible = [

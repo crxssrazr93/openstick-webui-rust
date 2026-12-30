@@ -138,7 +138,7 @@ pub fn collect(app: &App) {
 
 pub fn capabilities() -> Value {
     let mut m = Map::new();
-    for name in ["nmcli", "mmcli", "wg", "wg-quick", "nft", "iptables", "apt-get", "journalctl", "systemctl", "ping", "traceroute", "tcpdump", "hostapd", "dnsmasq"] {
+    for name in ["nmcli", "mmcli", "wg", "wg-quick", "nft", "iptables", "apt-get", "journalctl", "systemctl", "ping", "traceroute", "tcpdump", "hostapd", "dnsmasq", "bluetoothctl"] {
         m.insert(name.into(), Value::Bool(available(name)));
     }
     Value::Object(m)
